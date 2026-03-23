@@ -1,0 +1,115 @@
+/* ===================================================
+   AppX CEPLAN — Estilos de autenticación
+   =================================================== */
+
+:root {
+    --ceplan-blue: #003366;
+    --ceplan-blue-light: #005599;
+    --ceplan-gold: #c8a415;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--ceplan-blue) 0%, #005fa3 50%, #0078c8 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* Tarjeta de autenticación */
+.auth-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 440px;
+    animation: slideUp 0.35s ease-out;
+}
+
+.auth-card-wide {
+    max-width: 680px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Encabezado de la tarjeta */
+.auth-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.auth-logo {
+    height: 64px;
+    margin-bottom: 0.75rem;
+}
+
+.auth-title {
+    font-weight: 700;
+    color: var(--ceplan-blue);
+    margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+    color: #666;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Inputs */
+.form-control:focus {
+    border-color: var(--ceplan-blue-light);
+    box-shadow: 0 0 0 0.2rem rgba(0, 85, 153, 0.2);
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    color: var(--ceplan-blue);
+}
+
+/* Botón primario */
+.btn-primary {
+    background-color: var(--ceplan-blue);
+    border-color: var(--ceplan-blue);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background-color: var(--ceplan-blue-light);
+    border-color: var(--ceplan-blue-light);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.auth-footer {
+    background: rgba(0, 0, 0, 0.3);
+    color: #ccc;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+}

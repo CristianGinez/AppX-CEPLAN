@@ -1,0 +1,222 @@
+@{
+    Layout = null;
+    int  segundos     = ViewBag.SegundosRestantes ?? 900;
+    string horaDesbloq = ViewBag.HoraDesbloqueo   ?? "--:--";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuenta Bloqueada - AppX CEPLAN</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #F0F2F5;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            position: relative;
+        }
+
+        .bg-mountain {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Header ── */
+        .login-header {
+            height: 52px;
+            background: #9B1C1C;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-brand-icon { color: #e8a87c; font-size: 1.2rem; }
+        .header-brand-text { color: white; font-weight: 700; font-size: 0.95rem; letter-spacing: 1px; }
+        .header-brand-sub  { color: rgba(255,255,255,0.5); font-size: 10px; display: block; }
+
+        .header-help-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: transparent;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* ── Main ── */
+        .blocked-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ── Card ── */
+        .blocked-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+        }
+
+        /* ── Illustration ── */
+        .illustration-wrap {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #EEF2FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .illustration-wrap .illustration-icon {
+            font-size: 3.5rem;
+            color: #3B82F6;
+        }
+
+        .illustration-wrap::before {
+            content: '✦';
+            position: absolute;
+            top: -4px;
+            right: 0px;
+            color: #93C5FD;
+            font-size: 14px;
+        }
+
+        .illustration-wrap::after {
+            content: '✦';
+            position: absolute;
+            bottom: 0px;
+            left: -2px;
+            color: #93C5FD;
+            font-size: 10px;
+        }
+
+        /* ── Title ── */
+        .blocked-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .blocked-message {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.7;
+            max-width: 320px;
+            margin: 0 auto 32px;
+        }
+
+        /* ── Back link ── */
+        .link-back {
+            color: #2563EB;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .link-back:hover { text-decoration: underline; color: #1a44c4; }
+
+        .header-help-btn:hover { background: rgba(255,255,255,0.15); }
+
+        /* ── Footer ── */
+        .login-footer {
+            background: #F9FAFB;
+            border-top: 1px solid #E5E7EB;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-divider { width: 1px; height: 28px; background: #D1D5DB; }
+        .footer-logo-group { display: flex; align-items: center; gap: 8px; }
+
+        @@media (max-width: 480px) {
+            .blocked-card { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background illustration -->
+    <img src="~/img/bg-illustration.png" class="bg-mountain" alt="" />
+
+    <!-- ── Header ── -->
+    <header class="login-header">
+        <div class="header-brand">
+            <img src="~/img/ceplan-logo-header.png" alt="CEPLAN" style="height:36px;filter:brightness(0) invert(1)" />
+        </div>
+        <button class="header-help-btn" title="Ayuda">?</button>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="blocked-main">
+        <div class="blocked-card">
+
+            <!-- Illustration -->
+            <div class="illustration-wrap">
+                <i class="bi bi-headset illustration-icon"></i>
+            </div>
+
+            <h1 class="blocked-title">Cuenta bloqueada temporalmente</h1>
+
+            <p class="blocked-message">
+                Has excedido el n&uacute;mero m&aacute;ximo de intentos fallidos (5).
+                Por seguridad, tu cuenta ha sido bloqueada durante 15 minutos.
+                Intenta nuevamente m&aacute;s tarde.
+            </p>
+
+            <a href="/Account/Login" class="link-back">
+                &larr; Volver al inicio de sesi&oacute;n
+            </a>
+
+        </div>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer class="login-footer">
+        <img src="~/img/gov-logos.png" alt="PERÚ - Presidencia del Consejo de Ministros / CEPLAN" style="height:40px;margin-left:auto" />
+    </footer>
+
+</body>
+</html>

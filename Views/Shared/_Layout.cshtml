@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] &mdash; AppX CEPLAN</title>
+    <meta name="session-timeout" content="20" />
+    <meta name="session-warning" content="49" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;background:#F3F4F6;font-family:'Segoe UI',system-ui,sans-serif;margin:0">
+
+<!-- ── TOP NAVBAR ── -->
+<nav class="app-navbar">
+    <button class="hamburger" onclick="toggleSidebar()" title="Men&uacute;">&#x2261;</button>
+    <div class="navbar-brand-wrap">
+        <img src="~/img/ceplan-logo-header.png" alt="CEPLAN" style="height:34px;filter:brightness(0) invert(1)" />
+    </div>
+
+    <div class="navbar-right">
+        <button class="nav-icon-btn" title="Ayuda">?</button>
+        <div style="position:relative">
+            <button class="nav-icon-btn" title="Notificaciones">
+                <i class="bi bi-bell-fill"></i>
+            </button>
+            <span class="notif-badge">9+</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+            @{
+                var navName = Context.Session.GetString("UsuarioNombre") ?? "";
+                var navInitials = "";
+                if (navName.Length > 0)
+                {
+                    var parts = navName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    navInitials = parts.Length >= 2
+                        ? $"{parts[0][0]}{parts[1][0]}"
+                        : $"{parts[0][0]}";
+                }
+            }
+            <div class="nav-avatar">@navInitials.ToUpper()</div>
+            <div style="color:rgba(255,255,255,0.9);line-height:1.2">
+                <div style="font-size:13px;font-weight:500">@(Context.Session.GetString("UsuarioNombre") ?? "")</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.65)">@(Context.Session.GetString("UsuarioRol") ?? "")</div>
+            </div>
+        </div>
+        <a href="/Account/Logout" class="nav-logout-btn" title="Cerrar sesi&oacute;n">
+            <i class="bi bi-box-arrow-right"></i>
+        </a>
+    </div>
+</nav>
+
+<!-- ── APP SHELL ── -->
+<div style="display:flex;flex:1">
+
+    <!-- LEFT ICON SIDEBAR -->
+    <aside class="icon-sidebar" id="iconSidebar">
+        <a href="/Profile" class="sidebar-icon @(Context.Request.Path.StartsWithSegments("/Profile") ? "active" : "")" title="Perfil">
+            <i class="bi bi-file-person"></i>
+        </a>
+        <a href="#" class="sidebar-icon" title="Inicio">
+            <i class="bi bi-house"></i>
+        </a>
+        <a href="#" class="sidebar-icon" title="Entidad">
+            <i class="bi bi-building"></i>
+        </a>
+        <a href="#" class="sidebar-icon" title="Buscar">
+            <i class="bi bi-search"></i>
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main style="flex:1;padding:24px 32px;overflow-x:hidden">
+        @RenderBody()
+    </main>
+
+</div>
+
+<!-- ── GOVERNMENT FOOTER ── -->
+<footer class="gov-footer">
+    <div style="font-size:10px;color:#9CA3AF">&copy; @DateTime.Now.Year AppX</div>
+    <img src="~/img/gov-logos.png" alt="PERÚ - Presidencia del Consejo de Ministros / CEPLAN" style="height:40px;margin-left:auto" />
+</footer>
+
+<!-- ── SESSION WARNING BANNER ── -->
+<div id="sessionWarningBanner" class="session-banner hidden">
+    <div class="banner-icon">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+    </div>
+    <div class="banner-body">
+        <div class="banner-title">Su sesi&oacute;n est&aacute; a punto de expirar</div>
+        <div class="banner-text">
+            Por seguridad, su sesi&oacute;n expirar&aacute; en
+            <span id="countdown">49</span> segundos.
+            Para continuar, seleccione &ldquo;Extender sesi&oacute;n&rdquo;
+        </div>
+    </div>
+    <button id="btnExtend" class="btn-extend-banner">Extender sesi&oacute;n</button>
+</div>
+<div id="sessionOverlay" class="session-overlay hidden"></div>
+
+<!-- CSRF token for AJAX -->
+@if (Context.Session.GetInt32("UsuarioId") != null)
+{
+    @Html.AntiForgeryToken()
+}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/session.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+<style>
+    /* ── Navbar ── */
+    .app-navbar {
+        background: #9B1C1C;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 14px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        flex-shrink: 0;
+    }
+
+    .hamburger {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.4rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        line-height: 1;
+        border-radius: 6px;
+        transition: background .15s;
+    }
+
+    .hamburger:hover { background: rgba(255,255,255,0.15); }
+
+    .navbar-brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .navbar-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nav-icon-btn {
+        background: none;
+        border: none;
+        color: rgba(255,255,255,0.8);
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-icon-btn:hover { background: rgba(255,255,255,0.15); }
+
+    .nav-logout-btn {
+        color: rgba(255,255,255,0.7);
+        font-size: 12px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 4px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        transition: background .15s, color .15s;
+    }
+
+    .nav-logout-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+    .notif-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: #2563EB;
+        color: white;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 99px;
+        min-width: 18px;
+        text-align: center;
+    }
+
+    .nav-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.25);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ── Sidebar ── */
+    .icon-sidebar {
+        width: 60px;
+        background: white;
+        border-right: 1px solid #E5E7EB;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 16px;
+        gap: 4px;
+        min-height: calc(100vh - 56px - 52px);
+        flex-shrink: 0;
+    }
+
+    .sidebar-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        color: #6B7280;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+    .sidebar-icon:hover { background: #F3F4F6; color: #374151; }
+    .sidebar-icon.active { background: #FEE2E2; color: #9B1C1C; }
+
+    /* ── Session warning banner ── */
+    .session-banner {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1050;
+        background: white;
+        border-radius: 10px;
+        padding: 24px 28px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 560px;
+        max-width: 700px;
+        width: 90vw;
+    }
+
+    .session-banner.hidden { display: none; }
+
+    .session-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+        z-index: 1040;
+    }
+
+    .session-overlay.hidden { display: none; }
+
+    .banner-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #FEF3C7;
+        color: #D97706;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .banner-body { flex: 1; }
+
+    .banner-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 4px;
+    }
+
+    .banner-text {
+        font-size: 13px;
+        color: #6B7280;
+        line-height: 1.5;
+    }
+
+    .btn-extend-banner {
+        background: #D97706;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .btn-extend-banner:hover { background: #B45309; }
+
+    /* ── Gov footer ── */
+    .gov-footer {
+        background: #F9FAFB;
+        border-top: 1px solid #E5E7EB;
+        padding: 10px 32px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+    }
+
+    .gov-footer .gov-divider {
+        width: 1px;
+        height: 28px;
+        background: #D1D5DB;
+    }
+
+    .gov-logo-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    @await RenderSectionAsync("Styles", required: false)
+</style>
+
+<script>
+    function toggleSidebar() {
+        var sidebar = document.getElementById('iconSidebar');
+        if (sidebar) {
+            sidebar.style.display = sidebar.style.display === 'none' ? 'flex' : 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

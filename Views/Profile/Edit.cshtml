@@ -1,0 +1,71 @@
+@model AppX.Models.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Editar Perfil";
+}
+
+<div class="container py-4" style="max-width:700px">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-pencil me-2 text-primary"></i>Editar Perfil</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Nombres" class="form-label fw-semibold"></label>
+                        <input asp-for="Nombres" class="form-control" />
+                        <span asp-validation-for="Nombres" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="PrimerApellido" class="form-label fw-semibold"></label>
+                        <input asp-for="PrimerApellido" class="form-control" />
+                        <span asp-validation-for="PrimerApellido" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SegundoApellido" class="form-label fw-semibold"></label>
+                        <input asp-for="SegundoApellido" class="form-control" />
+                        <span asp-validation-for="SegundoApellido" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="EmailSecundario" class="form-label fw-semibold"></label>
+                        <input asp-for="EmailSecundario" class="form-control" type="email" />
+                        <span asp-validation-for="EmailSecundario" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Telefono" class="form-label fw-semibold"></label>
+                        <input asp-for="Telefono" class="form-control" placeholder="+51 999 999 999" />
+                        <span asp-validation-for="Telefono" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="TelefonoSecundario" class="form-label fw-semibold"></label>
+                        <input asp-for="TelefonoSecundario" class="form-control" placeholder="+51 999 999 999" />
+                        <span asp-validation-for="TelefonoSecundario" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Foto" class="form-label fw-semibold"></label>
+                        <input asp-for="Foto" class="form-control" type="file" accept=".jpg,.jpeg,.png" />
+                        <div class="form-text">JPG o PNG, máx. 2 MB</div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>Guardar Cambios
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-x me-1"></i>Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

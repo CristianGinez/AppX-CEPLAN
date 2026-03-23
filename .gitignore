@@ -1,0 +1,78 @@
+## ── .NET / ASP.NET Core ──────────────────────────────
+
+# Build output
+bin/
+obj/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# ── Configuración sensible ─────────────────────────────
+
+# appsettings.json contiene credenciales (SMTP, BD)
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+
+# Secretos de desarrollo
+**/secrets.json
+.env
+.env.*
+
+# ── Publicación / Docker ──────────────────────────────
+
+**/publish/
+Dockerfile.override
+docker-compose.override.yml
+
+# ── Archivos de usuario subidos ───────────────────────
+
+wwwroot/uploads/
+
+# ── Cobertura y pruebas ───────────────────────────────
+
+TestResults/
+coverage*/
+*.coverage
+*.coveragexml
+
+# ── macOS / Windows ───────────────────────────────────
+
+.DS_Store
+Thumbs.db
+desktop.ini
